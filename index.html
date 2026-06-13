@@ -250,8 +250,28 @@
     .tummy-note { margin-top: 1.2rem; background: #fff; border-radius: 12px; padding: 1rem 1.3rem; font-size: .84rem; color: var(--muted); }
 
     /* ── FAQ ── */
+    .faq-filter {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem;
+    }
+    .faq-filter-btn {
+      padding: .35rem .85rem; border-radius: 99px; border: 2px solid var(--blush);
+      background: #fff; color: var(--muted); font-size: .8rem; font-weight: 700;
+      cursor: pointer; transition: all .18s;
+    }
+    .faq-filter-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .faq-filter-btn.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .faq-filter-btn[data-cat="睡姿"].active    { background: var(--coral);  border-color: var(--coral); }
+    .faq-filter-btn[data-cat="家庭溝通"].active { background: var(--teal);   border-color: var(--teal); }
+    .faq-filter-btn[data-cat="趴趴時間"].active { background: var(--purple); border-color: var(--purple); }
+    .faq-filter-btn[data-cat="醫學知識"].active { background: var(--blue);   border-color: var(--blue); }
+    .faq-filter-btn[data-cat="睡姿"]:hover    { border-color: var(--coral);  color: var(--coral); }
+    .faq-filter-btn[data-cat="家庭溝通"]:hover { border-color: var(--teal);   color: var(--teal); }
+    .faq-filter-btn[data-cat="趴趴時間"]:hover { border-color: var(--purple); color: var(--purple); }
+    .faq-filter-btn[data-cat="醫學知識"]:hover { border-color: var(--blue);   color: var(--blue); }
+    .faq-count { font-size: .8rem; color: var(--muted); margin-bottom: .8rem; }
     .faqs { display: flex; flex-direction: column; gap: .7rem; }
-    .faq-item { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+    .faq-item { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,.05); transition: opacity .2s; }
+    .faq-item.hidden { display: none; }
     .faq-q {
       width: 100%; background: none; border: none; text-align: left;
       padding: 1rem 1.3rem; font-size: .92rem; font-weight: 700;
@@ -267,9 +287,14 @@
     .faq-item.open .faq-a { max-height: 500px; padding: 0 1.3rem 1.1rem; }
     .faq-tag {
       display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
-      background: var(--peach); color: var(--coral); padding: .15rem .5rem; border-radius: 99px;
-      margin-bottom: .3rem;
+      padding: .15rem .5rem; border-radius: 99px; margin-bottom: .3rem;
     }
+    .faq-tag[data-cat="睡姿"]    { background: #fde8e4; color: var(--coral); }
+    .faq-tag[data-cat="家庭溝通"] { background: var(--mint); color: var(--teal); }
+    .faq-tag[data-cat="趴趴時間"] { background: var(--lavender); color: var(--purple); }
+    .faq-tag[data-cat="醫學知識"] { background: var(--sky); color: var(--blue); }
+    .faq-no-result { text-align: center; padding: 2.5rem; color: var(--muted); font-size: .9rem; display: none; }
+    .faq-no-result.show { display: block; }
 
     /* ── OVERVIEW quick-link cards ── */
     .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: .9rem; margin-bottom: 2rem; }
@@ -604,68 +629,91 @@
       <h2>家長最常問的問題</h2>
       <p>直擊家長最真實的焦慮，用醫學實證解答。</p>
     </div>
+
+    <!-- 分類篩選列 -->
+    <div class="faq-filter">
+      <button class="faq-filter-btn active" data-cat="全部" onclick="filterFaq('全部')">全部（6）</button>
+      <button class="faq-filter-btn" data-cat="睡姿" onclick="filterFaq('睡姿')">🛌 睡姿（2）</button>
+      <button class="faq-filter-btn" data-cat="家庭溝通" onclick="filterFaq('家庭溝通')">👨‍👩‍👧 家庭溝通（1）</button>
+      <button class="faq-filter-btn" data-cat="趴趴時間" onclick="filterFaq('趴趴時間')">👶 趴趴時間（2）</button>
+      <button class="faq-filter-btn" data-cat="醫學知識" onclick="filterFaq('醫學知識')">🔬 醫學知識（1）</button>
+    </div>
+    <div class="faq-count" id="faqCount">顯示全部 6 則問答</div>
+
     <div class="faqs">
-      <div class="faq-item" data-content="驚跳反應 Moro reflex 趴睡 包巾 防驚跳睡袋 仰睡">
+
+      <!-- 睡姿 -->
+      <div class="faq-item" data-cat="睡姿" data-content="驚跳反應 Moro reflex 趴睡 包巾 防驚跳睡袋 仰睡">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span>寶寶仰睡手腳一直抖動（驚跳反應），可以讓他趴睡嗎？</span>
           <span class="arrow">▼</span>
         </button>
         <div class="faq-a">
-          <div class="faq-tag">睡姿</div><br>
+          <div class="faq-tag" data-cat="睡姿">🛌 睡姿</div><br>
           驚跳反應（Moro reflex）是正常的神經發育現象，通常在 3–4 個月後逐漸消退。建議使用包巾或防驚跳睡袋包裹寶寶，可有效減少手腳抖動帶來的驚醒。即使如此，睡眠中仍須堅持仰睡。趴睡帶來的窒息風險遠大於驚跳反應的不便。
         </div>
       </div>
-      <div class="faq-item" data-content="翻身 趴睡 肌肉協調 床鋪清空 Tummy Time">
+
+      <div class="faq-item" data-cat="睡姿" data-content="翻身 趴睡 肌肉協調 床鋪清空 Tummy Time">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span>寶寶學會翻身後，自己翻成趴睡怎麼辦？</span>
           <span class="arrow">▼</span>
         </button>
         <div class="faq-a">
-          <div class="faq-tag">睡姿</div><br>
+          <div class="faq-tag" data-cat="睡姿">🛌 睡姿</div><br>
           當寶寶能夠自主雙向翻身時，代表他的肌肉與協調能力已足夠自我調整。此時若寶寶自行翻身趴睡，通常不需要強制翻回，但仍應確保床鋪完全清空無雜物，且持續加強白天的 Tummy Time 練習。
         </div>
       </div>
-      <div class="faq-item" data-content="說服長輩 婆婆 趴睡 棉被 衛生福利部 台灣兒科醫學會 兒科醫師">
+
+      <!-- 家庭溝通 -->
+      <div class="faq-item" data-cat="家庭溝通" data-content="說服長輩 婆婆 趴睡 棉被 衛生福利部 台灣兒科醫學會 兒科醫師">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span>要怎麼說服長輩不要讓寶寶趴睡或放棉被？</span>
           <span class="arrow">▼</span>
         </button>
         <div class="faq-a">
-          <div class="faq-tag">家庭溝通</div><br>
+          <div class="faq-tag" data-cat="家庭溝通">👨‍👩‍👧 家庭溝通</div><br>
           可以直接引用「衛生福利部國民健康署」或「台灣兒科醫學會」的官方建議，讓長輩知道這是政府與醫學的正式立場，而非個人意見。也可以讓長輩與家庭醫師或兒科醫師面對面溝通。關鍵是讓長輩理解，這些建議背後是真實的嬰兒死亡數據，目的是保護共同愛的寶寶。
         </div>
       </div>
-      <div class="faq-item" data-content="Tummy Time 哭 時間縮短 愉快連結 黑白圖卡 吐奶 餵奶後">
+
+      <!-- 趴趴時間 -->
+      <div class="faq-item" data-cat="趴趴時間" data-content="Tummy Time 哭 時間縮短 愉快連結 黑白圖卡 吐奶 餵奶後">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span>Tummy Time 寶寶一直哭，要繼續嗎？</span>
           <span class="arrow">▼</span>
         </button>
         <div class="faq-a">
-          <div class="faq-tag">趴趴時間</div><br>
+          <div class="faq-tag" data-cat="趴趴時間">👶 趴趴時間</div><br>
           哭不一定代表討厭，很可能只是累了——對寶寶來說這是高強度運動。建議縮短單次時間、用高昂溫柔的語調唱歌，或用安全鏡、黑白圖卡吸引注意力。最重要的是建立愉快連結，比練多久更重要。此外，避免在餵奶後 20–30 分鐘內進行，以免壓迫肚子造成吐奶。
         </div>
       </div>
-      <div class="faq-item" data-content="嬰兒猝死 SIDS 機率 仰睡 趴睡風險 戒菸 ABC">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span>嬰兒猝死（SIDS）發生的機率有多高？</span>
-          <span class="arrow">▼</span>
-        </button>
-        <div class="faq-a">
-          <div class="faq-tag">醫學知識</div><br>
-          嬰兒意外猝死（SUID）是所有 1 歲以下嬰兒突然、未預期死亡的統稱，包含 SIDS。研究顯示趴睡相較於仰睡，導致猝死的風險高出數倍。透過落實 ABC 原則與五招安心睡，可以大幅降低風險。母親在孕期戒菸，SIDS 發生率最多可降低 61%。
-        </div>
-      </div>
-      <div class="faq-item" data-content="Tummy Time 停止 6到8個月 翻身爬行坐姿">
+
+      <div class="faq-item" data-cat="趴趴時間" data-content="Tummy Time 停止 6到8個月 翻身爬行坐姿">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span>Tummy Time 要做到什麼時候才能停？</span>
           <span class="arrow">▼</span>
         </button>
         <div class="faq-a">
-          <div class="faq-tag">趴趴時間</div><br>
+          <div class="faq-tag" data-cat="趴趴時間">👶 趴趴時間</div><br>
           當寶寶在 6–8 個月大，能夠自主翻身、用肚子爬行或輕鬆從趴姿轉換到坐姿時，Tummy Time 就會自然融入日常活動，不再需要刻意安排練習。
         </div>
       </div>
+
+      <!-- 醫學知識 -->
+      <div class="faq-item" data-cat="醫學知識" data-content="嬰兒猝死 SIDS 機率 仰睡 趴睡風險 戒菸 ABC">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>嬰兒猝死（SIDS）發生的機率有多高？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag" data-cat="醫學知識">🔬 醫學知識</div><br>
+          嬰兒意外猝死（SUID）是所有 1 歲以下嬰兒突然、未預期死亡的統稱，包含 SIDS。研究顯示趴睡相較於仰睡，導致猝死的風險高出數倍。透過落實 ABC 原則與五招安心睡，可以大幅降低風險。母親在孕期戒菸，SIDS 發生率最多可降低 61%。
+        </div>
+      </div>
+
     </div>
+    <div class="faq-no-result" id="faqNoResult">😅 此分類目前沒有問答，請選擇其他分類。</div>
   </div>
 
 </main>
@@ -784,6 +832,27 @@ function checkResult() {
 }
 
 /* ════ FAQ ════ */
+function filterFaq(cat) {
+  // update filter buttons
+  document.querySelectorAll('.faq-filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  // show/hide items
+  const items = document.querySelectorAll('.faq-item');
+  let visible = 0;
+  items.forEach(item => {
+    const match = cat === '全部' || item.dataset.cat === cat;
+    item.classList.toggle('hidden', !match);
+    item.classList.remove('open'); // collapse when switching
+    if (match) visible++;
+  });
+  // count text
+  const label = cat === '全部' ? `顯示全部 ${visible} 則問答` : `顯示「${cat}」分類，共 ${visible} 則`;
+  document.getElementById('faqCount').textContent = label;
+  // no-result
+  document.getElementById('faqNoResult').classList.toggle('show', visible === 0);
+}
+
 function toggleFaq(btn) {
   const item = btn.parentElement;
   const isOpen = item.classList.contains('open');
