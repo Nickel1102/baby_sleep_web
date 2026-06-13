@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>嬰兒睡姿安全指南</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: #fdf9f5;
+      color: #3d3530;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    :root {
+      --cream:    #fdf9f5;
+      --peach:    #f7e8d8;
+      --blush:    #f2cbb3;
+      --sage:     #c8ddc8;
+      --mint:     #d6ede8;
+      --sky:      #cce4f0;
+      --lavender: #ddd4ef;
+      --coral:    #e8735a;
+      --teal:     #4a9e8e;
+      --purple:   #9b7fd4;
+      --amber:    #e09c3a;
+      --blue:     #5a9ecc;
+      --brown:    #7a5c4a;
+      --text:     #3d3530;
+      --muted:    #8c7b72;
+      --radius:   16px;
+    }
+
+    /* ── HEADER / NAV ── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--blush);
+      position: sticky; top: 0; z-index: 200;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .header-top {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; gap: 1rem;
+      padding: .75rem 1.2rem;
+    }
+    .logo { font-size: 1.05rem; font-weight: 800; color: var(--coral); white-space: nowrap; flex-shrink: 0; }
+    .logo span { font-size: 1.3rem; }
+
+    /* Search bar */
+    .search-wrap {
+      flex: 1; position: relative; max-width: 420px;
+    }
+    .search-wrap input {
+      width: 100%; padding: .55rem 1rem .55rem 2.4rem;
+      border: 2px solid var(--blush); border-radius: 99px;
+      font-size: .9rem; background: var(--cream); color: var(--text);
+      outline: none; transition: border-color .2s;
+    }
+    .search-wrap input:focus { border-color: var(--coral); }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-icon {
+      position: absolute; left: .8rem; top: 50%; transform: translateY(-50%);
+      font-size: 1rem; pointer-events: none;
+    }
+    .search-clear {
+      position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; font-size: .9rem;
+      color: var(--muted); display: none;
+    }
+    .search-wrap input:not(:placeholder-shown) ~ .search-clear { display: block; }
+
+    /* Tab bar */
+    .tab-bar {
+      max-width: 960px; margin: 0 auto;
+      display: flex; gap: .3rem;
+      padding: 0 1.2rem .6rem;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: .38rem .9rem;
+      border-radius: 99px; border: 2px solid transparent;
+      font-size: .82rem; font-weight: 700;
+      cursor: pointer; transition: all .18s;
+      background: var(--peach); color: var(--brown);
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .tab-btn[data-tab="myths"].active    { background: #5a9ecc; border-color: #5a9ecc; }
+    .tab-btn[data-tab="checklist"].active{ background: var(--teal); border-color: var(--teal); }
+    .tab-btn[data-tab="tummy"].active    { background: var(--purple); border-color: var(--purple); }
+    .tab-btn[data-tab="faq"].active      { background: var(--amber); border-color: var(--amber); }
+    .tab-btn[data-tab="myths"]:hover    { background: #5a9ecc; color:#fff; border-color: #5a9ecc; }
+    .tab-btn[data-tab="checklist"]:hover{ background: var(--teal); color:#fff; border-color: var(--teal); }
+    .tab-btn[data-tab="tummy"]:hover    { background: var(--purple); color:#fff; border-color: var(--purple); }
+    .tab-btn[data-tab="faq"]:hover      { background: var(--amber); color:#fff; border-color: var(--amber); }
+
+    /* Search results overlay */
+    .search-results {
+      display: none; max-width: 960px; margin: 0 auto;
+      padding: 1rem 1.2rem 2rem; background: var(--cream);
+    }
+    .search-results.show { display: block; }
+    .search-results h3 { font-size: .85rem; color: var(--muted); margin-bottom: .8rem; }
+    .result-card {
+      background: #fff; border-radius: var(--radius); padding: 1rem 1.2rem;
+      margin-bottom: .7rem; box-shadow: 0 1px 8px rgba(0,0,0,.06);
+      border-left: 4px solid var(--coral); cursor: pointer;
+      transition: transform .15s;
+    }
+    .result-card:hover { transform: translateX(4px); }
+    .result-card .r-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+      color: var(--coral); margin-bottom: .2rem;
+    }
+    .result-card .r-title { font-size: .95rem; font-weight: 700; color: var(--brown); margin-bottom: .2rem; }
+    .result-card .r-snippet { font-size: .83rem; color: var(--muted); }
+    .result-card mark { background: #ffe082; border-radius: 2px; padding: 0 2px; color: var(--text); }
+    .no-result { text-align: center; padding: 2rem; color: var(--muted); font-size: .95rem; }
+
+    /* ── MAIN CONTENT ── */
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+
+    /* panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ── HERO (inside "all" panel) ── */
+    .hero {
+      background: linear-gradient(135deg, #fbe8d8 0%, #e8f3f0 55%, #dce8f5 100%);
+      border-radius: 24px; padding: 3rem 2rem; text-align: center; margin-bottom: 2rem;
+    }
+    .hero-badge {
+      display: inline-block; background: var(--coral); color: #fff;
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+      padding: .28rem .85rem; border-radius: 99px; margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 5vw, 2.8rem); font-weight: 800; color: var(--brown); line-height: 1.2; }
+    .hero h1 em { color: var(--coral); font-style: normal; }
+    .hero p { margin-top: .8rem; font-size: .95rem; color: var(--muted); max-width: 480px; margin-left: auto; margin-right: auto; }
+    .hero-icon { font-size: 4rem; margin-top: 1.5rem; }
+
+    /* ── SECTION HEADER ── */
+    .sec-head { margin-bottom: 1.5rem; }
+    .sec-label {
+      display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--coral); margin-bottom: .3rem;
+    }
+    .sec-head h2 { font-size: clamp(1.3rem, 3.5vw, 1.9rem); font-weight: 800; color: var(--brown); }
+    .sec-head p { font-size: .88rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── ABC ── */
+    .abc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; }
+    .abc-card {
+      background: #fff; border-radius: 20px; padding: 1.8rem 1.4rem;
+      box-shadow: 0 2px 14px rgba(0,0,0,.06);
+      border-top: 5px solid var(--coral);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .abc-card:nth-child(2) { border-top-color: var(--teal); }
+    .abc-card:nth-child(3) { border-top-color: var(--purple); }
+    .abc-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+    .abc-letter { font-size: 2.8rem; font-weight: 900; line-height: 1; }
+    .abc-card:nth-child(1) .abc-letter { color: var(--coral); }
+    .abc-card:nth-child(2) .abc-letter { color: var(--teal); }
+    .abc-card:nth-child(3) .abc-letter { color: var(--purple); }
+    .abc-title { font-size: 1rem; font-weight: 700; margin: .4rem 0 .3rem; color: var(--brown); }
+    .abc-desc { font-size: .86rem; color: var(--muted); }
+
+    /* ── FIVE STEPS ── */
+    .steps { display: flex; flex-direction: column; gap: .9rem; }
+    .step {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: #fff; border-radius: var(--radius); padding: 1.2rem 1.4rem;
+      box-shadow: 0 1px 10px rgba(0,0,0,.05);
+    }
+    .step-num {
+      min-width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .step:nth-child(1) .step-num { background: var(--coral); }
+    .step:nth-child(2) .step-num { background: var(--teal); }
+    .step:nth-child(3) .step-num { background: var(--purple); }
+    .step:nth-child(4) .step-num { background: var(--amber); }
+    .step:nth-child(5) .step-num { background: var(--blue); }
+    .step-ico { font-size: 1.5rem; flex-shrink: 0; }
+    .step-text h3 { font-size: .95rem; font-weight: 700; color: var(--brown); margin-bottom: .15rem; }
+    .step-text p  { font-size: .84rem; color: var(--muted); }
+
+    /* ── MYTHS ── */
+    .myth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1rem; }
+    .myth-card { border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .myth-wrong { background: #fde8e4; padding: 1.1rem 1.3rem; display: flex; gap: .7rem; align-items: flex-start; }
+    .myth-right  { background: #e6f5f0; padding: 1.1rem 1.3rem; display: flex; gap: .7rem; align-items: flex-start; }
+    .myth-icon  { font-size: 1.3rem; flex-shrink: 0; margin-top: .1rem; }
+    .myth-lbl   { font-size: .68rem; font-weight: 700; letter-spacing: .06em; margin-bottom: .15rem; }
+    .myth-wrong .myth-lbl { color: #c0392b; }
+    .myth-right .myth-lbl { color: var(--teal); }
+    .myth-txt   { font-size: .84rem; color: var(--text); line-height: 1.5; }
+
+    /* ── CHECKLIST ── */
+    .check-wrap { background: var(--mint); border-radius: 20px; padding: 2rem 1.5rem; }
+    .checklist  { display: flex; flex-direction: column; gap: .7rem; }
+    .check-item {
+      display: flex; align-items: center; gap: .9rem;
+      background: #fff; border-radius: 12px; padding: .9rem 1.2rem;
+      cursor: pointer; transition: background .15s;
+      border: 2px solid transparent;
+    }
+    .check-item.checked { background: #e6f5f0; border-color: var(--teal); }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 6px; border: 2px solid #ccc;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all .2s; font-size: .85rem;
+    }
+    .check-item.checked .check-box { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .check-label { font-size: .88rem; color: var(--text); }
+    .check-result {
+      margin-top: 1.2rem; padding: 1rem 1.3rem; border-radius: 12px;
+      background: #fff; text-align: center; font-weight: 700; font-size: .95rem;
+      display: none;
+    }
+    .check-result.show { display: block; }
+    .check-btn {
+      margin-top: 1rem; width: 100%;
+      background: var(--teal); color: #fff; border: none;
+      padding: .85rem; border-radius: 12px; font-size: .95rem; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+    }
+    .check-btn:hover { background: #3a8e7e; }
+
+    /* ── TUMMY ── */
+    .poses { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: .9rem; margin-bottom: 1.5rem; }
+    .pose-card {
+      background: #fff; border-radius: var(--radius); padding: 1.1rem;
+      text-align: center; box-shadow: 0 1px 10px rgba(0,0,0,.06);
+    }
+    .pose-icon { font-size: 2.2rem; margin-bottom: .4rem; }
+    .pose-name { font-size: .88rem; font-weight: 700; color: var(--brown); margin-bottom: .2rem; }
+    .pose-desc { font-size: .78rem; color: var(--muted); }
+    .tummy-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .tummy-table th { background: var(--purple); color: #fff; padding: .85rem 1rem; font-size: .82rem; text-align: left; }
+    .tummy-table td { padding: .85rem 1rem; font-size: .82rem; border-bottom: 1px solid #f0ecfa; color: var(--text); vertical-align: top; }
+    .tummy-table tr:last-child td { border-bottom: none; }
+    .tummy-table tr:nth-child(even) td { background: #f9f6ff; }
+    .tummy-note { margin-top: 1.2rem; background: #fff; border-radius: 12px; padding: 1rem 1.3rem; font-size: .84rem; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faqs { display: flex; flex-direction: column; gap: .7rem; }
+    .faq-item { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+    .faq-q {
+      width: 100%; background: none; border: none; text-align: left;
+      padding: 1rem 1.3rem; font-size: .92rem; font-weight: 700;
+      color: var(--brown); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+    }
+    .faq-q .arrow { transition: transform .25s; font-size: .8rem; color: var(--muted); flex-shrink: 0; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s;
+      font-size: .85rem; color: var(--muted); line-height: 1.7;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.3rem 1.1rem; }
+    .faq-tag {
+      display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+      background: var(--peach); color: var(--coral); padding: .15rem .5rem; border-radius: 99px;
+      margin-bottom: .3rem;
+    }
+
+    /* ── OVERVIEW quick-link cards ── */
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: .9rem; margin-bottom: 2rem; }
+    .ov-card {
+      background: #fff; border-radius: 18px; padding: 1.3rem 1rem;
+      text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+      border-bottom: 4px solid transparent;
+    }
+    .ov-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+    .ov-card:nth-child(1) { border-bottom-color: var(--coral); }
+    .ov-card:nth-child(2) { border-bottom-color: var(--teal); }
+    .ov-card:nth-child(3) { border-bottom-color: var(--blue); }
+    .ov-card:nth-child(4) { border-bottom-color: var(--purple); }
+    .ov-card:nth-child(5) { border-bottom-color: var(--amber); }
+    .ov-icon { font-size: 2rem; margin-bottom: .4rem; }
+    .ov-title { font-size: .82rem; font-weight: 700; color: var(--brown); }
+    .ov-sub   { font-size: .72rem; color: var(--muted); margin-top: .1rem; }
+
+    /* ── HIGHLIGHT (search) ── */
+    .hl { background: #ffe082; border-radius: 2px; padding: 0 2px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--brown); color: rgba(255,255,255,.75);
+      text-align: center; padding: 2rem 1.5rem;
+      font-size: .8rem; line-height: 1.9;
+    }
+    footer strong { color: #fff; }
+    footer .refs { margin-top: .6rem; font-size: .74rem; opacity: .55; }
+
+    @media (max-width: 540px) {
+      .header-top { flex-wrap: wrap; }
+      .search-wrap { max-width: 100%; order: 3; flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="header-top">
+    <div class="logo"><span>🌙</span> 嬰兒睡姿安全</div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋關鍵字，例如：仰睡、趴睡、棉被…" oninput="onSearch(this.value)" />
+      <button class="search-clear" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="home"    onclick="switchTab('home')">🏠 總覽</button>
+    <button class="tab-btn"        data-tab="abc"     onclick="switchTab('abc')">🔤 ABC 原則</button>
+    <button class="tab-btn"        data-tab="five"    onclick="switchTab('five')">📋 五招安心睡</button>
+    <button class="tab-btn"        data-tab="myths"   onclick="switchTab('myths')">💡 迷思破解</button>
+    <button class="tab-btn"        data-tab="checklist" onclick="switchTab('checklist')">✅ 環境檢查</button>
+    <button class="tab-btn"        data-tab="tummy"   onclick="switchTab('tummy')">👶 趴趴時間</button>
+    <button class="tab-btn"        data-tab="faq"     onclick="switchTab('faq')">❓ FAQ</button>
+  </div>
+</header>
+
+<!-- ════ SEARCH RESULTS ════ -->
+<div class="search-results" id="searchResults">
+  <div class="section-inner" style="max-width:960px;margin:0 auto;">
+    <h3 id="searchCount"></h3>
+    <div id="resultsList"></div>
+  </div>
+</div>
+
+<!-- ════ MAIN ════ -->
+<main>
+
+  <!-- ── HOME ── -->
+  <div class="panel active" id="panel-home">
+    <div class="hero">
+      <div class="hero-badge">嬰兒安全睡眠科普平台</div>
+      <h1>讓寶寶<em>安心入睡</em><br>從正確知識開始</h1>
+      <p>資訊可信、易懂、可快速行動。幫助新手父母與照顧者掌握嬰兒安全睡眠的每個細節。</p>
+      <div class="hero-icon">🌛</div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-label">快速導覽</div>
+      <h2>選擇你想了解的主題</h2>
+      <p>點擊任一卡片即可進入該分類，或使用上方搜尋欄快速找到需要的內容。</p>
+    </div>
+    <div class="overview-grid">
+      <div class="ov-card" onclick="switchTab('abc')">
+        <div class="ov-icon">🔤</div>
+        <div class="ov-title">ABC 原則</div>
+        <div class="ov-sub">核心安全三原則</div>
+      </div>
+      <div class="ov-card" onclick="switchTab('five')">
+        <div class="ov-icon">📋</div>
+        <div class="ov-title">五招安心睡</div>
+        <div class="ov-sub">衛福部官方口訣</div>
+      </div>
+      <div class="ov-card" onclick="switchTab('myths')">
+        <div class="ov-icon">💡</div>
+        <div class="ov-title">迷思破解</div>
+        <div class="ov-sub">6 組錯誤 vs. 事實</div>
+      </div>
+      <div class="ov-card" onclick="switchTab('checklist')">
+        <div class="ov-icon">✅</div>
+        <div class="ov-title">環境檢查</div>
+        <div class="ov-sub">互動安全評估</div>
+      </div>
+      <div class="ov-card" onclick="switchTab('tummy')">
+        <div class="ov-icon">👶</div>
+        <div class="ov-title">趴趴時間</div>
+        <div class="ov-sub">日間運動指南</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABC ── -->
+  <div class="panel" id="panel-abc">
+    <div class="sec-head">
+      <div class="sec-label">核心原則</div>
+      <h2>ABC 安全睡眠三原則</h2>
+      <p>美國兒科學會（AAP）濃縮成三個字母，讓每位照顧者都能快速記住。</p>
+    </div>
+    <div class="abc-grid">
+      <div class="abc-card" data-content="Alone 獨自睡 寶寶的睡眠空間裡不應有其他人的身體 成人床上的寢具枕頭及大人體重都可能在寶寶睡覺時造成危險">
+        <div class="abc-letter">A</div>
+        <div class="abc-title">Alone ── 獨自睡</div>
+        <p class="abc-desc">寶寶的睡眠空間裡，不應有其他人的身體。成人床上的寢具、枕頭及大人體重，都可能在寶寶睡覺時造成危險。</p>
+      </div>
+      <div class="abc-card" data-content="Back 仰睡 口鼻面向上方 呼吸道保持暢通 趴睡側睡嬰兒猝死SIDS危險因子">
+        <div class="abc-letter">B</div>
+        <div class="abc-title">Back ── 仰睡</div>
+        <p class="abc-desc">仰睡時口鼻面向上方，呼吸道更容易保持暢通。趴睡或側睡都是嬰兒猝死（SIDS）的重要危險因子。</p>
+      </div>
+      <div class="abc-card" data-content="Crib 嬰兒床 安全標準 獨立睡眠空間 床面硬而平坦 格柵間距小於6公分">
+        <div class="abc-letter">C</div>
+        <div class="abc-title">Crib ── 嬰兒床</div>
+        <p class="abc-desc">讓寶寶睡在符合安全標準的獨立睡眠空間。床面必須硬而平坦，格柵間距應小於 6 公分。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FIVE ── -->
+  <div class="panel" id="panel-five">
+    <div class="sec-head">
+      <div class="sec-label">衛福部建議</div>
+      <h2>五招安心睡</h2>
+      <p>台灣衛生福利部國民健康署推廣的官方安全睡眠口訣，每一招都有科學依據。</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-content="不趴睡 仰睡 臉朝上 側睡翻身趴睡 切勿讓嬰兒趴睡在父母照顧者身上">
+        <div class="step-num">1</div>
+        <div class="step-ico">🚫</div>
+        <div class="step-text">
+          <h3>不趴睡</h3>
+          <p>正確姿勢是仰睡（臉朝上）。側睡因容易翻身成趴睡亦不建議。切勿讓嬰兒趴睡在父母或照顧者身上。</p>
+        </div>
+      </div>
+      <div class="step" data-content="不用枕 1歲以下嬰兒不需使用任何枕頭 塑頭形枕頭增高墊 提高窒息風險">
+        <div class="step-num">2</div>
+        <div class="step-ico">🪨</div>
+        <div class="step-text">
+          <h3>不用枕</h3>
+          <p>1 歲以下嬰兒不需使用任何枕頭。坊間流傳的塑頭形枕頭及增高墊，反而可能提高窒息風險。</p>
+        </div>
+      </div>
+      <div class="step" data-content="不同床 同室不同床 主要照顧者兄弟姊妹">
+        <div class="step-num">3</div>
+        <div class="step-ico">🛏️</div>
+        <div class="step-text">
+          <h3>不同床</h3>
+          <p>遵守「同室不同床」原則，勿讓嬰兒與主要照顧者或兄弟姊妹睡在同一張床。</p>
+        </div>
+      </div>
+      <div class="step" data-content="不悶熱 通風 睡袋型睡衣 包巾 手臂露出 避免蓋住臉部">
+        <div class="step-num">4</div>
+        <div class="step-ico">🌬️</div>
+        <div class="step-text">
+          <h3>不悶熱</h3>
+          <p>保持通風，保暖可使用睡袋型睡衣，或以包巾包裹孩子，並切記要將手臂露出，避免蓋住臉部。</p>
+        </div>
+      </div>
+      <div class="step" data-content="不鬆軟 枕頭棉被毯子填充玩偶 床墊平滑堅實 防撞護墊記憶海綿床墊">
+        <div class="step-num">5</div>
+        <div class="step-ico">🧸</div>
+        <div class="step-text">
+          <h3>不鬆軟</h3>
+          <p>睡眠區域不宜有枕頭、棉被、毯子、填充玩偶等鬆軟物。床墊應平滑堅實，不建議使用防撞護墊及記憶海綿床墊。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MYTHS ── -->
+  <div class="panel" id="panel-myths">
+    <div class="sec-head">
+      <div class="sec-label">常見迷思破解</div>
+      <h2>你聽過這些說法嗎？</h2>
+      <p>長輩或網路上流傳的觀念，有些其實是醫學誤解。我們用實證說話。</p>
+    </div>
+    <div class="myth-grid">
+      <div class="myth-card" data-content="仰睡吐奶嗆到氣管 氣管食道上方 重力 趴睡側睡吸入風險">
+        <div class="myth-wrong"><div class="myth-icon">❌</div><div><div class="myth-lbl">常見迷思</div><div class="myth-txt">仰睡會讓寶寶吐奶嗆到氣管，很危險</div></div></div>
+        <div class="myth-right"><div class="myth-icon">✅</div><div><div class="myth-lbl">醫學事實</div><div class="myth-txt">仰睡時氣管位於食道上方，吐奶的液體會受重力影響往食道流，反而不易進入氣管。趴睡側睡時氣管平行或位於食道下方，吸入風險更高。</div></div></div>
+      </div>
+      <div class="myth-card" data-content="趴睡頭型漂亮圓 Tummy Time 仰睡 頭型 方向">
+        <div class="myth-wrong"><div class="myth-icon">❌</div><div><div class="myth-lbl">常見迷思</div><div class="myth-txt">趴睡頭型才會漂亮、才會圓</div></div></div>
+        <div class="myth-right"><div class="myth-icon">✅</div><div><div class="myth-lbl">醫學事實</div><div class="myth-txt">如果擔心頭型，正確做法是白天有大人陪同時進行「Tummy Time（趴趴時間）」，並每次放床時稍微調整頭的方向。睡眠時仍需仰睡。</div></div></div>
+      </div>
+      <div class="myth-card" data-content="側睡折衷安全頭型 姿勢不穩翻身趴睡 唯一安全睡姿仰睡">
+        <div class="myth-wrong"><div class="myth-icon">❌</div><div><div class="myth-lbl">常見迷思</div><div class="myth-txt">側睡可以兼顧頭型與安全，是折衷方法</div></div></div>
+        <div class="myth-right"><div class="myth-icon">✅</div><div><div class="myth-lbl">醫學事實</div><div class="myth-txt">側睡姿勢不穩定，嬰兒非常容易在翻身後變成趴睡，增加窒息風險。醫學界唯一認可的安全睡姿只有仰睡。</div></div></div>
+      </div>
+      <div class="myth-card" data-content="嬰兒床枕頭棉被舒服 窒息隱形殺手 填充玩偶 防撞護欄">
+        <div class="myth-wrong"><div class="myth-icon">❌</div><div><div class="myth-lbl">常見迷思</div><div class="myth-txt">嬰兒床放枕頭、棉被讓寶寶睡得更舒服</div></div></div>
+        <div class="myth-right"><div class="myth-icon">✅</div><div><div class="myth-lbl">醫學事實</div><div class="myth-txt">嬰兒床內除了寶寶和包巾/睡袋外，不應放置任何物品。枕頭、厚被、鬆軟毯子、防撞護欄墊及絨毛玩偶，在醫學上都是引發窒息的隱形殺手。</div></div></div>
+      </div>
+      <div class="myth-card" data-content="同床睡照顧方便 壓到嬰兒被褥遮蓋口鼻 同室不同床">
+        <div class="myth-wrong"><div class="myth-icon">❌</div><div><div class="myth-lbl">常見迷思</div><div class="myth-txt">寶寶和大人同床睡，半夜比較好照顧</div></div></div>
+        <div class="myth-right"><div class="myth-icon">✅</div><div><div class="myth-lbl">醫學事實</div><div class="myth-txt">同床睡容易發生大人熟睡後不小心壓到嬰兒，或大人的被褥遮蓋住嬰兒口鼻的意外。最安全的做法是「同室不同床」。</div></div></div>
+      </div>
+      <div class="myth-card" data-content="奶嘴哺乳困難牙齒 降低嬰兒猝死 一個月建立哺乳習慣">
+        <div class="myth-wrong"><div class="myth-icon">❌</div><div><div class="myth-lbl">常見迷思</div><div class="myth-txt">使用奶嘴會影響哺乳或造成牙齒問題</div></div></div>
+        <div class="myth-right"><div class="myth-icon">✅</div><div><div class="myth-lbl">醫學事實</div><div class="myth-txt">最新研究顯示使用奶嘴可降低嬰兒猝死發生率，而奶嘴造成哺育母乳困難或牙齒併發症的說法無明顯證據支持。建議哺乳寶寶於一個月建立哺乳習慣後再使用。</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHECKLIST ── -->
+  <div class="panel" id="panel-checklist">
+    <div class="sec-head">
+      <div class="sec-label">互動工具</div>
+      <h2>嬰兒床安全環境檢查表</h2>
+      <p>勾選寶寶的睡眠環境現況，即時了解是否達到安全標準。</p>
+    </div>
+    <div class="check-wrap">
+      <div class="checklist" id="checklist-items">
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">🛏️ 床墊堅實平整，非記憶泡棉或過軟床墊</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">🧸 嬰兒床內無枕頭、棉被、毯子或絨毛玩偶</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">🚫 沒有使用防撞護欄墊</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">😴 寶寶以仰睡姿勢放入床鋪（臉朝上）</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">🏠 嬰兒床在大人房間內，但屬獨立睡眠空間</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">🌡️ 室溫舒適通風，寶寶未穿戴過多衣物</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">🚭 睡眠環境絕對無二手菸或三手菸</div>
+        </label>
+        <label class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-label">📏 床格柵間距小於 6 公分，寶寶頭部不會卡入</div>
+        </label>
+      </div>
+      <button class="check-btn" onclick="checkResult()">查看評估結果</button>
+      <div class="check-result" id="check-result"></div>
+    </div>
+  </div>
+
+  <!-- ── TUMMY ── -->
+  <div class="panel" id="panel-tummy">
+    <div class="sec-head">
+      <div class="sec-label">日間活動</div>
+      <h2>趴趴時間（Tummy Time）</h2>
+      <p>仰睡是睡眠安全準則，但清醒時有大人陪伴的「趴趴時間」對寶寶發育非常重要！</p>
+    </div>
+    <div class="poses">
+      <div class="pose-card">
+        <div class="pose-icon">🫂</div>
+        <div class="pose-name">肚子貼肚子</div>
+        <div class="pose-desc">爸媽斜躺，寶寶趴在胸前。最適合疲憊的爸媽，充滿安全感。</div>
+      </div>
+      <div class="pose-card">
+        <div class="pose-icon">🦵</div>
+        <div class="pose-name">肚子貼大腿</div>
+        <div class="pose-desc">爸媽坐著，寶寶橫趴大腿上。看電視時也能輕鬆完成。</div>
+      </div>
+      <div class="pose-card">
+        <div class="pose-icon">🧩</div>
+        <div class="pose-name">趴在遊戲墊</div>
+        <div class="pose-desc">鋪好遊戲墊，家長也一起趴下，視線同高，用玩具引導抬頭。</div>
+      </div>
+      <div class="pose-card">
+        <div class="pose-icon">✈️</div>
+        <div class="pose-name">飛機抱</div>
+        <div class="pose-desc">雙手托起寶寶胸腹，腹部朝下抱著巡邏，兼顧好奇心與脹氣舒緩。</div>
+      </div>
+    </div>
+    <table class="tummy-table">
+      <thead>
+        <tr><th>月齡</th><th>每日建議累積時長</th><th>執行重點</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0–2 個月</strong></td>
+          <td>15–30 分鐘</td>
+          <td>建立親密感，從每天 2–3 次、每次 3–5 分鐘開始，在爸媽胸口或腿上練習。</td>
+        </tr>
+        <tr>
+          <td><strong>3–4 個月</strong></td>
+          <td>30–60 分鐘</td>
+          <td>逐漸拉長地板時間，用感統玩具吸引寶寶轉頭，讓他「忘記」練習的辛苦。</td>
+        </tr>
+        <tr>
+          <td><strong>5–6 個月</strong></td>
+          <td>朝 60–90 分鐘邁進</td>
+          <td>此階段寶寶可能嘗試翻身，給予足夠探索機會。每次成功撐起比時長更重要。</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tummy-note">⚠️ <strong style="color:var(--brown)">三大守則：</strong>全程監督、寶寶必須完全清醒、寶寶若睡著立刻翻回仰睡。餵奶後至少 20–30 分鐘再練習。</div>
+  </div>
+
+  <!-- ── FAQ ── -->
+  <div class="panel" id="panel-faq">
+    <div class="sec-head">
+      <div class="sec-label">常見問答</div>
+      <h2>家長最常問的問題</h2>
+      <p>直擊家長最真實的焦慮，用醫學實證解答。</p>
+    </div>
+    <div class="faqs">
+      <div class="faq-item" data-content="驚跳反應 Moro reflex 趴睡 包巾 防驚跳睡袋 仰睡">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>寶寶仰睡手腳一直抖動（驚跳反應），可以讓他趴睡嗎？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag">睡姿</div><br>
+          驚跳反應（Moro reflex）是正常的神經發育現象，通常在 3–4 個月後逐漸消退。建議使用包巾或防驚跳睡袋包裹寶寶，可有效減少手腳抖動帶來的驚醒。即使如此，睡眠中仍須堅持仰睡。趴睡帶來的窒息風險遠大於驚跳反應的不便。
+        </div>
+      </div>
+      <div class="faq-item" data-content="翻身 趴睡 肌肉協調 床鋪清空 Tummy Time">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>寶寶學會翻身後，自己翻成趴睡怎麼辦？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag">睡姿</div><br>
+          當寶寶能夠自主雙向翻身時，代表他的肌肉與協調能力已足夠自我調整。此時若寶寶自行翻身趴睡，通常不需要強制翻回，但仍應確保床鋪完全清空無雜物，且持續加強白天的 Tummy Time 練習。
+        </div>
+      </div>
+      <div class="faq-item" data-content="說服長輩 婆婆 趴睡 棉被 衛生福利部 台灣兒科醫學會 兒科醫師">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>要怎麼說服長輩不要讓寶寶趴睡或放棉被？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag">家庭溝通</div><br>
+          可以直接引用「衛生福利部國民健康署」或「台灣兒科醫學會」的官方建議，讓長輩知道這是政府與醫學的正式立場，而非個人意見。也可以讓長輩與家庭醫師或兒科醫師面對面溝通。關鍵是讓長輩理解，這些建議背後是真實的嬰兒死亡數據，目的是保護共同愛的寶寶。
+        </div>
+      </div>
+      <div class="faq-item" data-content="Tummy Time 哭 時間縮短 愉快連結 黑白圖卡 吐奶 餵奶後">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Tummy Time 寶寶一直哭，要繼續嗎？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag">趴趴時間</div><br>
+          哭不一定代表討厭，很可能只是累了——對寶寶來說這是高強度運動。建議縮短單次時間、用高昂溫柔的語調唱歌，或用安全鏡、黑白圖卡吸引注意力。最重要的是建立愉快連結，比練多久更重要。此外，避免在餵奶後 20–30 分鐘內進行，以免壓迫肚子造成吐奶。
+        </div>
+      </div>
+      <div class="faq-item" data-content="嬰兒猝死 SIDS 機率 仰睡 趴睡風險 戒菸 ABC">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>嬰兒猝死（SIDS）發生的機率有多高？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag">醫學知識</div><br>
+          嬰兒意外猝死（SUID）是所有 1 歲以下嬰兒突然、未預期死亡的統稱，包含 SIDS。研究顯示趴睡相較於仰睡，導致猝死的風險高出數倍。透過落實 ABC 原則與五招安心睡，可以大幅降低風險。母親在孕期戒菸，SIDS 發生率最多可降低 61%。
+        </div>
+      </div>
+      <div class="faq-item" data-content="Tummy Time 停止 6到8個月 翻身爬行坐姿">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Tummy Time 要做到什麼時候才能停？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-tag">趴趴時間</div><br>
+          當寶寶在 6–8 個月大，能夠自主翻身、用肚子爬行或輕鬆從趴姿轉換到坐姿時，Tummy Time 就會自然融入日常活動，不再需要刻意安排練習。
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <strong>嬰兒睡姿安全指南</strong><br>
+  雲科大設計方法課程 第六組｜葉佳臻・李宛蓁・袁詩閔・湯祐珺・李宥婕・范庭瑄・高藝真
+  <div class="refs">資料來源：台灣衛福部國民健康署・台灣兒科醫學會・美國兒科學會（AAP）・世界衛生組織（WHO）・澳洲墨爾本皇家兒童醫院・UPMC</div>
+</footer>
+
+<script>
+/* ════ SEARCH DATA ════ */
+const CONTENT = [
+  { tab:'abc',       tag:'ABC 原則',    title:'A – Alone 獨自睡',       body:'寶寶的睡眠空間裡，不應有其他人的身體。成人床上的寢具、枕頭及大人體重，都可能在寶寶睡覺時造成危險。' },
+  { tab:'abc',       tag:'ABC 原則',    title:'B – Back 仰睡',          body:'仰睡時口鼻面向上方，呼吸道更容易保持暢通。趴睡或側睡都是嬰兒猝死（SIDS）的重要危險因子。' },
+  { tab:'abc',       tag:'ABC 原則',    title:'C – Crib 嬰兒床',        body:'讓寶寶睡在符合安全標準的獨立睡眠空間。床面必須硬而平坦，格柵間距應小於 6 公分。' },
+  { tab:'five',      tag:'五招安心睡',  title:'第一招：不趴睡',          body:'正確姿勢是仰睡（臉朝上）。側睡因容易翻身成趴睡亦不建議。切勿讓嬰兒趴睡在父母或照顧者身上。' },
+  { tab:'five',      tag:'五招安心睡',  title:'第二招：不用枕',          body:'1 歲以下嬰兒不需使用任何枕頭。坊間流傳的塑頭形枕頭及增高墊，反而可能提高窒息風險。' },
+  { tab:'five',      tag:'五招安心睡',  title:'第三招：不同床',          body:'遵守「同室不同床」原則，勿讓嬰兒與主要照顧者或兄弟姊妹睡在同一張床。' },
+  { tab:'five',      tag:'五招安心睡',  title:'第四招：不悶熱',          body:'保持通風，保暖可使用睡袋型睡衣，或以包巾包裹孩子，並切記要將手臂露出，避免蓋住臉部。' },
+  { tab:'five',      tag:'五招安心睡',  title:'第五招：不鬆軟',          body:'睡眠區域不宜有枕頭、棉被、毯子、填充玩偶等鬆軟物。床墊應平滑堅實，不建議使用防撞護墊及記憶海綿床墊。' },
+  { tab:'myths',     tag:'迷思破解',    title:'迷思：仰睡會讓寶寶嗆到',  body:'仰睡時氣管位於食道上方，吐奶的液體會受重力影響往食道流，反而不易進入氣管。趴睡側睡時吸入風險更高。' },
+  { tab:'myths',     tag:'迷思破解',    title:'迷思：趴睡頭型才漂亮',    body:'如果擔心頭型，正確做法是白天有大人陪同時進行「Tummy Time（趴趴時間）」，並每次放床時稍微調整頭的方向。睡眠時仍需仰睡。' },
+  { tab:'myths',     tag:'迷思破解',    title:'迷思：側睡是安全折衷',    body:'側睡姿勢不穩定，嬰兒非常容易在翻身後變成趴睡，增加窒息風險。醫學界唯一認可的安全睡姿只有仰睡。' },
+  { tab:'myths',     tag:'迷思破解',    title:'迷思：嬰兒床放棉被枕頭更舒服', body:'嬰兒床內除了寶寶和包巾/睡袋外，不應放置任何物品。枕頭、厚被、鬆軟毯子、防撞護欄墊及絨毛玩偶，在醫學上都是引發窒息的隱形殺手。' },
+  { tab:'myths',     tag:'迷思破解',    title:'迷思：同床睡比較好照顧',  body:'同床睡容易發生大人熟睡後不小心壓到嬰兒，或大人的被褥遮蓋住嬰兒口鼻的意外。最安全的做法是「同室不同床」。' },
+  { tab:'myths',     tag:'迷思破解',    title:'迷思：奶嘴影響哺乳與牙齒', body:'最新研究顯示使用奶嘴可降低嬰兒猝死發生率，而奶嘴造成哺育母乳困難或牙齒併發症的說法無明顯證據支持。建議哺乳寶寶於一個月建立哺乳習慣後再使用。' },
+  { tab:'tummy',     tag:'趴趴時間',    title:'Tummy Time 姿勢：肚子貼肚子', body:'爸媽斜躺，寶寶趴在胸前。最適合疲憊的爸媽，充滿安全感。' },
+  { tab:'tummy',     tag:'趴趴時間',    title:'Tummy Time 姿勢：飛機抱',  body:'雙手托起寶寶胸腹，腹部朝下抱著巡邏，兼顧好奇心與脹氣舒緩。' },
+  { tab:'tummy',     tag:'趴趴時間',    title:'0–2 個月 Tummy Time',     body:'每日建議 15–30 分鐘。從每天 2–3 次、每次 3–5 分鐘開始，在爸媽胸口或腿上練習。' },
+  { tab:'tummy',     tag:'趴趴時間',    title:'3–4 個月 Tummy Time',     body:'每日建議 30–60 分鐘。逐漸拉長地板時間，用感統玩具吸引寶寶轉頭。' },
+  { tab:'tummy',     tag:'趴趴時間',    title:'5–6 個月 Tummy Time',     body:'每日朝 60–90 分鐘邁進。此階段寶寶可能嘗試翻身，給予足夠探索機會。' },
+  { tab:'faq',       tag:'FAQ',         title:'驚跳反應怎麼辦？',         body:'驚跳反應（Moro reflex）是正常神經發育現象，建議使用包巾或防驚跳睡袋。睡眠中仍須仰睡。' },
+  { tab:'faq',       tag:'FAQ',         title:'寶寶翻身成趴睡怎麼辦？',   body:'當寶寶能夠自主雙向翻身時，通常不需要強制翻回，但須確保床鋪完全清空無雜物。' },
+  { tab:'faq',       tag:'FAQ',         title:'如何說服長輩改變觀念？',   body:'引用衛福部國民健康署或台灣兒科醫學會的官方建議，或請長輩與兒科醫師面對面溝通。' },
+  { tab:'faq',       tag:'FAQ',         title:'Tummy Time 一直哭怎麼辦？',body:'縮短單次時間，用黑白圖卡或搖鈴吸引注意。避免餵奶後 20–30 分鐘內進行。' },
+  { tab:'faq',       tag:'FAQ',         title:'嬰兒猝死（SIDS）風險有多高？', body:'趴睡相較於仰睡，導致猝死的風險高出數倍。孕期戒菸可降低 SIDS 發生率最多 61%。' },
+  { tab:'faq',       tag:'FAQ',         title:'Tummy Time 要做到幾歲？', body:'當寶寶在 6–8 個月大，能夠自主翻身或爬行，Tummy Time 就會自然融入日常活動。' },
+];
+
+/* ════ TAB SWITCH ════ */
+function switchTab(id) {
+  // hide search
+  document.getElementById('searchResults').classList.remove('show');
+  document.getElementById('searchInput').value = '';
+
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${id}"]`).classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════ SEARCH ════ */
+let searchTimer = null;
+function onSearch(q) {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => runSearch(q.trim()), 180);
+}
+
+function runSearch(q) {
+  const sr = document.getElementById('searchResults');
+  if (!q) { sr.classList.remove('show'); return; }
+
+  const words = q.split(/\s+/).filter(Boolean);
+  const matches = CONTENT.filter(item =>
+    words.every(w => (item.title + item.body + item.tag).toLowerCase().includes(w.toLowerCase()))
+  );
+
+  const list = document.getElementById('resultsList');
+  const count = document.getElementById('searchCount');
+  count.textContent = matches.length ? `找到 ${matches.length} 筆結果` : '';
+
+  if (!matches.length) {
+    list.innerHTML = `<div class="no-result">😅 找不到「${q}」的相關內容，試試其他關鍵字？</div>`;
+  } else {
+    list.innerHTML = matches.map(m => {
+      const hl = s => words.reduce((acc, w) => acc.replace(new RegExp(w, 'gi'), `<mark>$&</mark>`), s);
+      const snippet = m.body.length > 80 ? m.body.slice(0, 80) + '…' : m.body;
+      return `<div class="result-card" onclick="switchTab('${m.tab}')">
+        <div class="r-tag">${m.tag}</div>
+        <div class="r-title">${hl(m.title)}</div>
+        <div class="r-snippet">${hl(snippet)}</div>
+      </div>`;
+    }).join('');
+  }
+  sr.classList.add('show');
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').classList.remove('show');
+}
+
+/* ════ CHECKLIST ════ */
+function toggleCheck(el) { el.classList.toggle('checked'); }
+
+function checkResult() {
+  const total   = document.querySelectorAll('.check-item').length;
+  const checked = document.querySelectorAll('.check-item.checked').length;
+  const r = document.getElementById('check-result');
+  r.classList.add('show');
+  if (checked === total) {
+    r.style.background = '#e6f5f0'; r.style.color = '#2e7d67';
+    r.innerHTML = '🎉 太棒了！您的寶寶睡眠環境符合所有安全標準，繼續保持！';
+  } else if (checked >= 6) {
+    r.style.background = '#fff8e1'; r.style.color = '#8a6400';
+    r.innerHTML = `⚠️ 完成 ${checked}/${total} 項，還有 ${total-checked} 個項目需注意，請確認未勾選的部分。`;
+  } else {
+    r.style.background = '#fde8e4'; r.style.color = '#c0392b';
+    r.innerHTML = `🚨 目前僅完成 ${checked}/${total} 項，有 ${total-checked} 個安全疑慮，請儘快改善寶寶的睡眠環境。`;
+  }
+}
+
+/* ════ FAQ ════ */
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
