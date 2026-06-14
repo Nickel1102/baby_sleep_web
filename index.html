@@ -234,20 +234,56 @@
     .check-btn:hover { background: #3a8e7e; }
 
     /* ── TUMMY ── */
-    .poses { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: .9rem; margin-bottom: 1.5rem; }
-    .pose-card {
-      background: #fff; border-radius: var(--radius); padding: 1.1rem;
-      text-align: center; box-shadow: 0 1px 10px rgba(0,0,0,.06);
+    .pose-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .pose-tab-btn {
+      padding: .35rem .85rem; border-radius: 99px; border: 2px solid var(--lavender);
+      background: #fff; color: var(--muted); font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .18s;
     }
-    .pose-icon { font-size: 2.2rem; margin-bottom: .4rem; }
-    .pose-name { font-size: .88rem; font-weight: 700; color: var(--brown); margin-bottom: .2rem; }
-    .pose-desc { font-size: .78rem; color: var(--muted); }
+    .pose-tab-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .pose-tab-btn:hover:not(.active) { border-color: var(--purple); color: var(--purple); }
+
+    .pose-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .pose-card {
+      background: #fff; border-radius: 20px;
+      box-shadow: 0 2px 14px rgba(0,0,0,.07);
+      overflow: hidden; transition: transform .2s, box-shadow .2s;
+      display: none;
+    }
+    .pose-card.active { display: flex; flex-direction: column; }
+    .pose-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.11); }
+
+    /* Photo illustration area */
+    .pose-illus {
+      height: 220px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--peach);
+    }
+    .pose-illus img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .3s;
+    }
+    .pose-card:hover .pose-illus img { transform: scale(1.04); }
+
+    .pose-body { padding: 1.2rem 1.3rem; }
+    .pose-badge {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      background: var(--lavender); color: var(--purple);
+      padding: .18rem .55rem; border-radius: 99px; margin-bottom: .4rem;
+    }
+    .pose-name { font-size: 1rem; font-weight: 800; color: var(--brown); margin-bottom: .4rem; }
+    .pose-desc { font-size: .84rem; color: var(--muted); margin-bottom: .6rem; }
+    .pose-tip {
+      font-size: .8rem; background: #f9f6ff; border-radius: 8px;
+      padding: .5rem .7rem; color: var(--purple);
+    }
+
     .tummy-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
     .tummy-table th { background: var(--purple); color: #fff; padding: .85rem 1rem; font-size: .82rem; text-align: left; }
     .tummy-table td { padding: .85rem 1rem; font-size: .82rem; border-bottom: 1px solid #f0ecfa; color: var(--text); vertical-align: top; }
     .tummy-table tr:last-child td { border-bottom: none; }
     .tummy-table tr:nth-child(even) td { background: #f9f6ff; }
     .tummy-note { margin-top: 1.2rem; background: #fff; border-radius: 12px; padding: 1rem 1.3rem; font-size: .84rem; color: var(--muted); }
+    .tummy-sec-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); margin: 2rem 0 .8rem; }
 
     /* ── FAQ ── */
     .faq-filter {
@@ -575,28 +611,98 @@
       <h2>趴趴時間（Tummy Time）</h2>
       <p>仰睡是睡眠安全準則，但清醒時有大人陪伴的「趴趴時間」對寶寶發育非常重要！</p>
     </div>
-    <div class="poses">
-      <div class="pose-card">
-        <div class="pose-icon">🫂</div>
-        <div class="pose-name">肚子貼肚子</div>
-        <div class="pose-desc">爸媽斜躺，寶寶趴在胸前。最適合疲憊的爸媽，充滿安全感。</div>
-      </div>
-      <div class="pose-card">
-        <div class="pose-icon">🦵</div>
-        <div class="pose-name">肚子貼大腿</div>
-        <div class="pose-desc">爸媽坐著，寶寶橫趴大腿上。看電視時也能輕鬆完成。</div>
-      </div>
-      <div class="pose-card">
-        <div class="pose-icon">🧩</div>
-        <div class="pose-name">趴在遊戲墊</div>
-        <div class="pose-desc">鋪好遊戲墊，家長也一起趴下，視線同高，用玩具引導抬頭。</div>
-      </div>
-      <div class="pose-card">
-        <div class="pose-icon">✈️</div>
-        <div class="pose-name">飛機抱</div>
-        <div class="pose-desc">雙手托起寶寶胸腹，腹部朝下抱著巡邏，兼顧好奇心與脹氣舒緩。</div>
-      </div>
+
+    <!-- 模式篩選 -->
+    <div class="pose-tabs">
+      <button class="pose-tab-btn active" data-mode="all"  onclick="filterPose('all')">全部姿勢</button>
+      <button class="pose-tab-btn" data-mode="easy"  onclick="filterPose('easy')">😴 省力模式</button>
+      <button class="pose-tab-btn" data-mode="std"   onclick="filterPose('std')">💪 標準模式</button>
+      <button class="pose-tab-btn" data-mode="play"  onclick="filterPose('play')">🎉 放電模式</button>
     </div>
+
+    <div class="pose-cards">
+
+      <!-- 1 肚子貼肚子 -->
+      <div class="pose-card active" data-mode="easy">
+        <div class="pose-illus">
+          <img src="images/1.jpg" alt="姿勢1：肚子貼肚子" />
+        </div>
+        <div class="pose-body">
+          <div class="pose-badge">😴 省力模式</div>
+          <div class="pose-name">姿勢 1：肚子貼肚子</div>
+          <div class="pose-desc">爸媽舒服地斜躺在沙發或床上，把寶寶趴放在胸前。寶寶能感受你的心跳和體溫，獲得滿滿安全感。</div>
+          <div class="pose-tip">💡 幾乎不用出力，就能完成一次高品質的親子互動。</div>
+        </div>
+      </div>
+
+      <!-- 2 肚子貼大腿 -->
+      <div class="pose-card active" data-mode="easy">
+        <div class="pose-illus">
+          <img src="images/2.jpg" alt="姿勢2：肚子貼大腿" />
+        </div>
+        <div class="pose-body">
+          <div class="pose-badge">😴 省力模式</div>
+          <div class="pose-name">姿勢 2：肚子貼大腿</div>
+          <div class="pose-desc">爸媽輕鬆坐著，將寶寶橫趴在你的大腿上，輕輕撫摸寶寶的背。</div>
+          <div class="pose-tip">💡 看電視、滑手機的同時就能順便完成，寶寶視角改變也是一種探索。</div>
+        </div>
+      </div>
+
+      <!-- 3 趴在遊戲墊 -->
+      <div class="pose-card active" data-mode="std">
+        <div class="pose-illus">
+          <img src="images/3.jpg" alt="姿勢3：趴在遊戲墊" />
+        </div>
+        <div class="pose-body">
+          <div class="pose-badge">💪 標準模式</div>
+          <div class="pose-name">姿勢 3：和寶寶一起趴在遊戲墊</div>
+          <div class="pose-desc">在地板鋪好遊戲墊，讓寶寶趴上面。家長也一起趴下來，視線與他同高，給寶寶最大的鼓勵。</div>
+          <div class="pose-tip">💡 在寶寶前方左右移動感統玩具或搖鈴，引導他抬頭、轉頭。</div>
+        </div>
+      </div>
+
+      <!-- 4 輔助工具（毛巾枕） -->
+      <div class="pose-card active" data-mode="std">
+        <div class="pose-illus">
+          <img src="images/4.jpg" alt="姿勢4：善用輔助工具" />
+        </div>
+        <div class="pose-body">
+          <div class="pose-badge">💪 標準模式</div>
+          <div class="pose-name">姿勢 4：善用輔助工具</div>
+          <div class="pose-desc">如果寶寶在平面上抬頭很吃力，可將捲起的毛巾或哺乳枕墊在寶寶的腋下與胸口，幫他一把。</div>
+          <div class="pose-tip">💡 減輕練習難度，給寶寶「我做得到」的成就感，避免討厭 Tummy Time。</div>
+        </div>
+      </div>
+
+      <!-- 5 小超人飛高高 -->
+      <div class="pose-card active" data-mode="play">
+        <div class="pose-illus">
+          <img src="images/5.jpg" alt="姿勢5：小超人飛高高" />
+        </div>
+        <div class="pose-body">
+          <div class="pose-badge">🎉 放電模式</div>
+          <div class="pose-name">姿勢 5：小超人飛高高</div>
+          <div class="pose-desc">家長仰躺在地，雙腿彎曲，將寶寶趴放在你的小腿上。握穩他的身體，輕柔地移動雙腿，讓他體驗飛翔的快感。</div>
+          <div class="pose-tip">💡 有效鍛鍊寶寶的核心肌群與平衡感（前庭覺）。</div>
+        </div>
+      </div>
+
+      <!-- 6 飛機抱 -->
+      <div class="pose-card active" data-mode="play">
+        <div class="pose-illus">
+          <img src="images/6.png" alt="姿勢6：飛機抱" />
+        </div>
+        <div class="pose-body">
+          <div class="pose-badge">🎉 放電模式</div>
+          <div class="pose-name">姿勢 6：臂彎中抱姿（飛機抱）</div>
+          <div class="pose-desc">爸媽雙手呈環狀將寶寶的胸腹托起，手要繞過寶寶腋下，讓寶寶腹部朝下像飛機一樣被抱著。</div>
+          <div class="pose-tip">💡 抱著他在家裡巡邏介紹家具，溫和舒緩脹氣，滿足好奇心。</div>
+        </div>
+      </div>
+
+    </div><!-- /pose-cards -->
+
+    <div class="tummy-sec-label">各月齡建議時長</div>
     <table class="tummy-table">
       <thead>
         <tr><th>月齡</th><th>每日建議累積時長</th><th>執行重點</th></tr>
@@ -829,6 +935,17 @@ function checkResult() {
     r.style.background = '#fde8e4'; r.style.color = '#c0392b';
     r.innerHTML = `🚨 目前僅完成 ${checked}/${total} 項，有 ${total-checked} 個安全疑慮，請儘快改善寶寶的睡眠環境。`;
   }
+}
+
+/* ════ TUMMY POSE FILTER ════ */
+function filterPose(mode) {
+  document.querySelectorAll('.pose-tab-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === mode)
+  );
+  document.querySelectorAll('.pose-card').forEach(card => {
+    const show = mode === 'all' || card.dataset.mode === mode;
+    card.classList.toggle('active', show);
+  });
 }
 
 /* ════ FAQ ════ */
